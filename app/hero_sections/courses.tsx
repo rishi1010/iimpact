@@ -72,28 +72,16 @@ const Courses = () => {
 
       {/* Cards — grow left to right */}
       <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-stretch gap-6 justify-center">
-        {/* Smallest — Individual Section */}
-        <div className="w-full md:w-[30%]">
-          <CourseCard
-            title="CAT'26 Individual Section"
-            subtitle="Pick one or more subjects"
-            pricing={{
-              originalPrice: "INR 9,999 each",
-              earlyBirdPrice: "INR 7,000 each",
-            }}
-            features={individualFeatures}
-            onEnroll={() => router.push("/contact")}
-          />
-        </div>
+
 
         {/* Middle — Full Course */}
         <div className="w-full md:w-[30%]">
           <CourseCard
-            title="CAT'26 Full Course"
+            title="CAT'27 Full Course"
             subtitle="Complete CAT preparation"
             pricing={{
-              originalPrice: "INR 29,999",
-              earlyBirdPrice: "INR 21,000",
+              originalPrice: "INR 35,999",
+              earlyBirdPrice: "INR 24,999",
             }}
             features={fullCourseFeatures}
             isMiddle
@@ -104,11 +92,11 @@ const Courses = () => {
         {/* Flagship — Full Course + WATPI */}
         <div className="w-full md:w-[39%]">
           <CourseCard
-            title="CAT'26 Full Course + WATPI '26–'27"
+            title="CAT'27 Full Course + WATPI '27–'28"
             subtitle="With you from day-one to your first day in your dream B-school"
             pricing={{
-              originalPrice: "INR 39,999",
-              earlyBirdPrice: "INR 29,500",
+              originalPrice: "INR 49,999",
+              earlyBirdPrice: "INR 34,999",
             }}
             features={flagshipFeatures}
             isFlagship
