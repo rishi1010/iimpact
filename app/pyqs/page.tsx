@@ -44,6 +44,7 @@ type SlotCard = {
 
 const sectionCards: Record<string, SlotCard[]> = {
   varc: [
+    { year: "2026", slotCount: 3 },
     { year: "2025", slotCount: 3 },
     { year: "2024", slotCount: 3 },
     { year: "2023", slotCount: 3 },
@@ -55,6 +56,7 @@ const sectionCards: Record<string, SlotCard[]> = {
     { year: "2017", slotCount: 2 },
   ],
   dilr: [
+    { year: "2026", slotCount: 3 },
     { year: "2025", slotCount: 3 },
     { year: "2024", slotCount: 3 },
     { year: "2023", slotCount: 3 },
@@ -66,6 +68,7 @@ const sectionCards: Record<string, SlotCard[]> = {
     { year: "2017", slotCount: 2 },
   ],
   qa: [
+    { year: "2026", slotCount: 3 },
     { year: "2025", slotCount: 3 },
     { year: "2024", slotCount: 3 },
     { year: "2023", slotCount: 3 },
