@@ -7,6 +7,7 @@ import System from "./sections/system";
 import Compare from "./sections/compare";
 import Inclusions from "./sections/inclusions";
 import Courses from "@/app/hero_sections/courses";
+import Faq from "./sections/faq";
 
 const TITLE = "CAT 2027 Batch 1 | IIMpact";
 const DESCRIPTION =
@@ -48,6 +49,7 @@ export default function Cat2027Page() {
       <div id="plans">
         <Courses />
       </div>
+      <Faq />
     </div>
   );
 }
