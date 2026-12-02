@@ -32,23 +32,30 @@ const ThreePhase = () => {
         <MobileHero />
       </div>
       <Testimonial />
-      <div className="hidden lg:block">
-        <Phase1 />
+      {/* One anchor per phase, on a wrapper that's visible at every size (the desktop and mobile copies swap inside it). */}
+      <div id="phase1">
+        <div className="hidden lg:block">
+          <Phase1 />
+        </div>
+        <div className="lg:hidden">
+          <MPhase1 />
+        </div>
       </div>
-      <div className="lg:hidden">
-        <MPhase1 />
+      <div id="phase2">
+        <div className="hidden lg:block">
+          <Phase2 />
+        </div>
+        <div className="lg:hidden">
+          <MPhase2 />
+        </div>
       </div>
-      <div className="hidden lg:block">
-        <Phase2 />
-      </div>
-      <div className="lg:hidden">
-        <MPhase2 />
-      </div>
-      <div className="hidden lg:block">
-        <Phase3 />
-      </div>
-      <div className="lg:hidden">
-        <MPhase3 />
+      <div id="phase3">
+        <div className="hidden lg:block">
+          <Phase3 />
+        </div>
+        <div className="lg:hidden">
+          <MPhase3 />
+        </div>
       </div>
       <div className="hidden lg:block">
         <DDay />
