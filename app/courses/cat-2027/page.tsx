@@ -5,6 +5,8 @@ import Results from "./sections/results";
 import StartEarly from "./sections/start-early";
 import System from "./sections/system";
 import Compare from "./sections/compare";
+import Inclusions from "./sections/inclusions";
+import Courses from "@/app/hero_sections/courses";
 
 const TITLE = "CAT 2027 Batch 1 | IIMpact";
 const DESCRIPTION =
@@ -41,6 +43,11 @@ export default function Cat2027Page() {
       <StartEarly />
       <System />
       <Compare />
+      <Inclusions />
+      {/* Pricing reuses the home page section; #plans is what the hero's "See plans" button targets. */}
+      <div id="plans">
+        <Courses />
+      </div>
     </div>
   );
 }
