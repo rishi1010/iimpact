@@ -60,7 +60,7 @@ export default function Cat2027Page() {
       <Inclusions />
       {/* Pricing reuses the home page section; #plans is what the hero's "See plans" button targets. */}
       <div id="plans">
-        <Courses />
+        <Courses title="Pick your plan" />
       </div>
       <Faq />
       <ClosingCta />

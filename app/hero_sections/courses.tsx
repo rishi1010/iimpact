@@ -52,7 +52,8 @@ const flagshipFeatures: CourseFeature[] = ALL_FEATURES.map((label) => ({
   included: true,
 }));
 
-const Courses = () => {
+// The heading defaults to the home page's; the CAT 2027 page passes its own title.
+const Courses = ({ title = "Our Offerings" }: { title?: string }) => {
   const router = useRouter();
   return (
     <section id="courses" className="w-full relative  bg-[#f6f4f0] py-20 px-6">
@@ -62,7 +63,7 @@ const Courses = () => {
           Choose your path
         </p>
         <h2 className="text-4xl md:text-6xl font-playfair italic text-impact-blue">
-          Our Offerings
+          {title}
         </h2>
         <p className="text-neutral-500 font-sans mt-3 max-w-xl mx-auto text-base">
           Every course is led by 100%ilers. Pick the depth that matches your
