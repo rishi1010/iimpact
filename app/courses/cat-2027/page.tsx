@@ -8,6 +8,8 @@ import Compare from "./sections/compare";
 import Inclusions from "./sections/inclusions";
 import Courses from "@/app/hero_sections/courses";
 import Faq from "./sections/faq";
+import ClosingCta from "./sections/closing-cta";
+import Footer, { type Sections } from "@/app/components/footer";
 
 const TITLE = "CAT 2027 Batch 1 | IIMpact";
 const DESCRIPTION =
@@ -35,6 +37,17 @@ export const metadata: Metadata = {
   },
 };
 
+// The footer's "On this page" links.
+const SECTIONS: Sections[] = [
+  { label: "Mentors", href: "#mentors" },
+  { label: "Results", href: "#results" },
+  { label: "Why start early", href: "#start-early" },
+  { label: "3-Phase System", href: "#system" },
+  { label: "IIMpact vs others", href: "#compare" },
+  { label: "Plans", href: "#plans" },
+  { label: "FAQ", href: "#faq" },
+];
+
 export default function Cat2027Page() {
   return (
     <div className="overflow-x-hidden">
@@ -50,6 +63,8 @@ export default function Cat2027Page() {
         <Courses />
       </div>
       <Faq />
+      <ClosingCta />
+      <Footer section={SECTIONS} />
     </div>
   );
 }
