@@ -4,6 +4,7 @@ import Mentors from "./sections/mentors";
 import Results from "./sections/results";
 import StartEarly from "./sections/start-early";
 import System from "./sections/system";
+import Compare from "./sections/compare";
 
 const TITLE = "CAT 2027 Batch 1 | IIMpact";
 const DESCRIPTION =
@@ -39,6 +40,7 @@ export default function Cat2027Page() {
       <Results />
       <StartEarly />
       <System />
+      <Compare />
     </div>
   );
 }
