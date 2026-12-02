@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
 
 // Copy from the CAT 2027 Batch 1 brochure.
-const EYEBROW = "IIMpact vs others";
-const H2_START = "Same exam.";
-const H2_EM = "Very different prep.";
+const H2_START = "Same exam,";
+const H2_EM = "very different prep.";
 
 const ROWS = [
   { label: "Learning approach", us: "Structured 3-phase system till D-Day", them: "Ends with concept classes" },
@@ -19,61 +18,11 @@ const ROWS = [
   { label: "Faculty & mentors", us: "100%ilers from tier-1 B-schools", them: "Variable teacher experience" },
 ];
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
-/** Scroll-reveal: rises 16px once in view. Reduced motion: fade only. */
-function Reveal({
-  i = 0,
-  as = "div",
-  className,
-  children,
-}: {
-  i?: number;
-  as?: "div" | "li";
-  className?: string;
-  children: ReactNode;
-}) {
-  const reduce = useReducedMotion();
-  const M = as === "li" ? motion.li : motion.div;
+function Heading() {
   return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, ease: EASE_OUT, delay: i * 0.06 }}
-    >
-      {children}
-    </M>
-  );
-}
-
-function Heading({
-  tone = "light",
-  align = "center",
-  className,
-}: {
-  tone?: "light" | "dark";
-  align?: "center" | "left";
-  className?: string;
-}) {
-  const center = align === "center";
-  return (
-    <div className={cn("flex flex-col gap-3", center ? "items-center text-center" : "items-start text-left", className)}>
-      <Reveal>
-        <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-impact-orange">{EYEBROW}</p>
-      </Reveal>
-      <Reveal i={1}>
-        <h2
-          className={cn(
-            "text-balance font-manrope text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl",
-            tone === "light" ? "text-impact-blue" : "text-white",
-          )}
-        >
-          {H2_START} <span className="font-playfair font-normal italic text-impact-orange">{H2_EM}</span>
-        </h2>
-      </Reveal>
-    </div>
+    <h2 className="text-balance text-center font-manrope text-4xl font-semibold tracking-tight text-impact-blue sm:text-5xl lg:text-6xl">
+      {H2_START} <span className="font-playfair font-normal italic text-impact-orange">{H2_EM}</span>
+    </h2>
   );
 }
 
@@ -147,8 +96,7 @@ function SideList({ side, className }: { side: "us" | "them"; className?: string
 /** The two trading cards. */
 function UsCard({ className }: { className?: string }) {
   return (
-    <div className={cn("relative isolate overflow-hidden rounded-3xl bg-impact-blue p-7 text-white shadow-2xl shadow-impact-blue/30 sm:p-9", className)}>
-      <div aria-hidden className="absolute -left-20 -top-20 -z-10 size-72 rounded-full bg-impact-orange/20 blur-3xl" />
+    <div className={cn("rounded-3xl bg-impact-blue p-7 text-white shadow-xs sm:p-9", className)}>
       <Wordmark invert className="h-8" />
       <SideList side="us" className="mt-7" />
     </div>
@@ -227,14 +175,14 @@ export default function Compare() {
           ) : (
             // Phones and reduced motion: a plain stack.
             <div className="flex w-full flex-col items-center">
-              <Reveal i={2} className="relative z-20 w-full max-w-md">
+              <div className="relative z-20 w-full max-w-md">
                 <UsCard />
-              </Reveal>
+              </div>
               {/* Above both cards (z-30), with a small gap so the badge sits on the seam. */}
             <VsBadge className="relative z-30 -my-3" />
-              <Reveal i={3} className="relative z-10 w-full max-w-md">
+              <div className="relative z-10 w-full max-w-md">
                 <ThemCard />
-              </Reveal>
+              </div>
             </div>
           )}
         </div>

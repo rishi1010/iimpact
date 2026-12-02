@@ -1,7 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 // Copy from the CAT 2027 Batch 1 brochure.
@@ -56,35 +54,24 @@ const BLOCKS = [
   "bg-[#4959BE] text-white",
 ];
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
 /** Section 7: everything included, as Swiss-poster colour blocks. */
 const Inclusions = () => (
   <section id="inclusions" className="w-full bg-[#F6F4F0]">
     <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-20 sm:px-10 lg:gap-14 lg:px-12 lg:py-28">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <Reveal>
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-impact-orange">Everything you get</p>
-        </Reveal>
-        <Reveal i={1}>
-          <h2 className="text-balance font-manrope text-4xl font-semibold tracking-tight text-impact-blue sm:text-5xl lg:text-6xl">
-            Everything you need to score <span className="font-playfair font-normal italic text-impact-orange">99+%ile</span>
-          </h2>
-        </Reveal>
-      </div>
+      <h2 className="text-balance text-center font-manrope text-4xl font-semibold tracking-tight text-impact-blue sm:text-5xl lg:text-6xl">
+        Everything you need to score <span className="font-playfair font-normal italic text-impact-orange">99+%ile</span>
+      </h2>
 
       {GROUPS.map((g) => (
         <div key={g.title} className="flex flex-col gap-4">
-          <Reveal>
-            <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-impact-blue/50">{g.title}</p>
-          </Reveal>
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-impact-blue/50">{g.title}</p>
           <ul className="grid grid-cols-2 overflow-hidden rounded-3xl md:auto-rows-[9.5rem] md:grid-cols-4">
             {g.items.map((label, i) => {
               const span = g.spans[i];
               const big = span.includes("row-span-2");
               const wide = span.startsWith("col-span-2");
               return (
-                <Reveal key={label} i={i} as="li" className={cn("relative min-h-32 overflow-hidden", span, BLOCKS[g.colors[i]])}>
+                <li key={label} className={cn("relative min-h-32 overflow-hidden", span, BLOCKS[g.colors[i]])}>
                   <div className="flex h-full flex-col justify-end p-5 sm:p-6">
                     <span
                       className={cn(
@@ -95,7 +82,7 @@ const Inclusions = () => (
                       {label}
                     </span>
                   </div>
-                </Reveal>
+                </li>
               );
             })}
           </ul>
@@ -107,29 +94,3 @@ const Inclusions = () => (
 
 export default Inclusions;
 
-/** Scroll-reveal: rises 16px once in view. Reduced motion: fade only. */
-function Reveal({
-  i = 0,
-  as = "div",
-  className,
-  children,
-}: {
-  i?: number;
-  as?: "div" | "li";
-  className?: string;
-  children: ReactNode;
-}) {
-  const reduce = useReducedMotion();
-  const M = as === "li" ? motion.li : motion.div;
-  return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, ease: EASE_OUT, delay: Math.min(i, 10) * 0.05 }}
-    >
-      {children}
-    </M>
-  );
-}

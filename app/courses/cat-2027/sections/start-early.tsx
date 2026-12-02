@@ -1,15 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 // Copy from the CAT 2027 Batch 1 brochure.
 const H2_START = "CAT rewards those who";
 const H2_EM = "start early.";
-const THREAT_LABEL = "What CAT throws at you";
-const ANSWER_LABEL = "What a head start gives you";
 
 const PAIRS = [
   {
@@ -33,61 +30,17 @@ const STORY = {
   quote:
     "Starting with Batch 1 gave me time to go through the syllabus more than once, take every kind of mock, and face every kind of situation. By D-Day, my strategy had already been tested.",
   score: "99.85%ile, CAT 2025",
-  outcome: "Converted BLACKI · IIM Calcutta · McKinsey offer",
-  };
+  outcome: "IIM Calcutta",
+};
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const PRESS =
   "transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]";
 
-/** Scroll-reveal: rises 16px once in view. Reduced motion: fade only. */
-function Reveal({
-  i = 0,
-  as = "div",
-  className,
-  children,
-}: {
-  i?: number;
-  as?: "div" | "li";
-  className?: string;
-  children: ReactNode;
-}) {
-  const reduce = useReducedMotion();
-  const M = as === "li" ? motion.li : motion.div;
+function Heading() {
   return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, ease: EASE_OUT, delay: i * 0.07 }}
-    >
-      {children}
-    </M>
-  );
-}
-
-function Heading({
-  tone = "light",
-  align = "center",
-  className,
-}: {
-  tone?: "light" | "dark";
-  align?: "center" | "left";
-  className?: string;
-}) {
-  return (
-    <Reveal className={className}>
-      <h2
-        className={cn(
-          "text-balance font-manrope text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl",
-          align === "center" ? "text-center" : "text-left",
-          tone === "light" ? "text-impact-blue" : "text-white",
-        )}
-      >
-        {H2_START} <span className="font-playfair font-normal italic text-impact-orange">{H2_EM}</span>
-      </h2>
-    </Reveal>
+    <h2 className="text-balance text-center font-manrope text-4xl font-semibold tracking-tight text-impact-blue sm:text-5xl lg:text-6xl">
+      {H2_START} <span className="font-playfair font-normal italic text-impact-orange">{H2_EM}</span>
+    </h2>
   );
 }
 
@@ -136,28 +89,18 @@ export default function StartEarly() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-20 sm:px-10 lg:gap-12 lg:px-12 lg:py-28">
         <Heading />
 
-        <Reveal i={1}>
-          <Segmented mode={mode} onChange={setMode} />
-        </Reveal>
+        <Segmented mode={mode} onChange={setMode} />
 
         <ol aria-live="polite" className="grid w-full gap-3 sm:gap-4 md:grid-cols-3">
-          {PAIRS.map((p, i) => (
-            <Reveal key={p.threat} i={2 + i} as="li">
+          {PAIRS.map((p) => (
+            <li key={p.threat}>
               <div
                 className={cn(
                   "flex h-full flex-col gap-4 rounded-2xl p-6 transition-colors duration-200 ease-out sm:p-7",
                   early ? "bg-impact-blue text-white" : "bg-white text-impact-blue ring-1 ring-impact-blue/10",
                 )}
               >
-                <div className="flex items-center justify-between">
-                  <span className={cn("font-manrope text-sm font-semibold tabular-nums", early ? "text-white/50" : "text-impact-blue/40")}>
-                    0{i + 1}
-                  </span>
-                  {early ? <CheckIcon /> : <WarnIcon className="text-impact-blue/40" />}
-                </div>
-                <p className={cn("font-sans text-[11px] font-semibold uppercase tracking-[0.16em]", early ? "text-impact-orange" : "text-impact-blue/45")}>
-                  {early ? ANSWER_LABEL : THREAT_LABEL}
-                </p>
+                {early ? <CheckIcon /> : <WarnIcon className="text-impact-blue/40" />}
                 {/* Both lines share one grid cell, so the card never jumps in height when it flips. */}
                 <div className="grid">
                   <p
@@ -180,11 +123,11 @@ export default function StartEarly() {
                   </p>
                 </div>
               </div>
-            </Reveal>
+            </li>
           ))}
         </ol>
 
-        <Reveal i={5} className="w-full">
+        <div className="w-full">
           <figure className="flex flex-col gap-5 rounded-3xl bg-white p-6 ring-1 ring-impact-blue/10 sm:flex-row sm:items-center sm:gap-8 sm:p-8">
             <StoryAvatar size={96} className="ring-4 ring-impact-orange/20" />
             <div className="flex flex-col gap-3">
@@ -199,7 +142,7 @@ export default function StartEarly() {
               </figcaption>
             </div>
           </figure>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

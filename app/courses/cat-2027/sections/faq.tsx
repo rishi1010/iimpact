@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 
 // Questions and answers from the CAT 2027 Batch 1 brochure.
@@ -19,7 +19,7 @@ const FAQS = [
   {
     question: "What is the mode of classes?",
     answer:
-      "Every class is live on Zoom, with your audio enabled: we want you to stop us and ask your doubt the moment it comes up. The recording of each class is available right after it ends and stays available until exam day.",
+      "Every class is live on Zoom, with your audio enabled. We want you to stop us and ask your doubt the moment it comes up. The recording of each class is available right after it ends and stays available until exam day.",
   },
   {
     question: "How are doubts solved?",
@@ -34,43 +34,16 @@ const FAQS = [
 ];
 type Faq = (typeof FAQS)[number];
 
-
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-function Reveal({
-  i = 0,
-  className,
-  children,
-}: {
-  i?: number;
-  className?: string;
-  children: ReactNode;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, ease: EASE_OUT, delay: Math.min(i, 8) * 0.05 }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 /** The home FAQ heading. */
-function HomeHeading({ align = "center", className }: { align?: "center" | "left"; className?: string }) {
+function HomeHeading() {
   return (
-    <div className={cn("flex flex-col", align === "center" ? "items-center text-center" : "items-start text-left", className)}>
-      <p className="font-mono text-lg text-impact-orange sm:text-2xl">FAQ</p>
-      <h2 className="font-poppins text-4xl font-bold text-impact-blue sm:text-5xl lg:text-6xl">
-        Got Questions?
-        <br />
-        We&apos;ve Got <span className="font-playfair italic underline decoration-impact-orange">Answers</span>
-      </h2>
-    </div>
+    <h2 className="text-center font-poppins text-4xl font-bold text-impact-blue sm:text-5xl lg:text-6xl">
+      Got Questions?
+      <br />
+      We&apos;ve Got <span className="font-playfair italic underline decoration-impact-orange">Answers</span>
+    </h2>
   );
 }
 
@@ -158,14 +131,12 @@ export default function Faq() {
   return (
     <section id="faq" className="w-full bg-[#F6F4F0] px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
       <div className="flex flex-col items-center gap-12 lg:gap-20">
-        <Reveal>
-          <HomeHeading />
-        </Reveal>
+        <HomeHeading />
         <div className="flex w-full flex-col items-center gap-1">
           {FAQS.map((f, i) => (
-            <Reveal key={f.question} i={i} className="flex w-full justify-center">
+            <div key={f.question} className="flex w-full justify-center">
               <FaqItem faq={f} open={open.has(i)} onToggle={() => toggle(i)} className="sm:w-3/4 lg:w-1/2" />
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

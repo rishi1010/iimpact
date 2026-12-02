@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import CountUp from "react-countup";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import Navbar from "@/app/components/navbar";
@@ -9,8 +8,7 @@ import { cn } from "@/lib/utils";
 import HorizonCanvas from "../components/horizon-canvas";
 
 // Copy from the CAT 2027 Batch 1 brochure.
-const EYEBROW = "CAT 2027 · Batch 1 · Enrollment open";
-const STRAP = "The only CAT prep program built by 100%ilers · 10,000+ students mentored";
+const STRAP = "CAT 2027 Batch 1, from the only CAT prep program built by 100%ilers.";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const PRESS =
@@ -38,13 +36,6 @@ const Hero = () => {
 
       <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col items-center justify-between gap-12 px-6 pt-36 pb-24 text-center md:pt-40">
         <div className="flex flex-col items-center gap-5 md:gap-6">
-          <Reveal i={0}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur md:text-xs">
-              <LiveDot />
-              {EYEBROW}
-            </span>
-          </Reveal>
-
           <Reveal i={1}>
             <h1 className="font-manrope text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
               Start early.
@@ -73,7 +64,7 @@ const Hero = () => {
             <a
               href="#plans"
               className={cn(
-                "inline-flex h-12 items-center justify-center rounded-full bg-impact-orange px-7 font-sans text-base font-bold text-white shadow-lg shadow-orange-500/25",
+                "inline-flex h-12 items-center justify-center rounded-full bg-impact-orange px-7 font-sans text-base font-bold text-white shadow-xs",
                 "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#e35b1d]",
                 PRESS,
               )}
@@ -102,18 +93,12 @@ const Hero = () => {
               caption="scored 99+%ile in CAT 2025"
             />
             <Stat
-              value={
-                reduce ? (
-                  "10,000+"
-                ) : (
-                  <CountUp end={10000} duration={2} delay={1} separator="," suffix="+" />
-                )
-              }
+              value="10,000+"
               caption="students mentored"
             />
             <Stat
-              value={reduce ? "100" : <CountUp end={100} duration={1.6} delay={1.2} />}
-              caption="seats · starts 15 Dec '26"
+              value="100"
+              caption="seats in Batch 1"
             />
           </div>
         </Reveal>
@@ -136,15 +121,6 @@ function Reveal({ i = 0, className, children }: { i?: number; className?: string
     >
       {children}
     </motion.div>
-  );
-}
-
-function LiveDot() {
-  return (
-    <span className="relative flex size-2">
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-impact-orange opacity-60 motion-reduce:animate-none" />
-      <span className="relative inline-flex size-2 rounded-full bg-impact-orange" />
-    </span>
   );
 }
 
