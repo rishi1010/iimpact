@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
+import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
@@ -17,6 +18,12 @@ const nextConfig: NextConfig = {
       },
       { protocol: "https", hostname: "djyocfosfzaesypdfmwl.supabase.co" },
     ],
+  },
+  // Compiles .wgsl shader imports (vgpu) at build time.
+  turbopack: {
+    rules: {
+      "*.wgsl": wgslTurbopackRule({ minify: true }),
+    },
   },
 };
 

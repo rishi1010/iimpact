@@ -19,7 +19,7 @@ interface FooterProps {
 
 const pages = [
   { label: "Home Page", href: "/" },
-  { label: "3 Phase System", href: "/three-phase" },
+  { label: "CAT 2027", href: "/courses/cat-2027" },
   { label: "Testimonials", href: "/testimonials" },
   { label: "Contact Us", href: "/contact" },
   { label: "Student Portal", href: "https://www.learn.iimpact.mba" },

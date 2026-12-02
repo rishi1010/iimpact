@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Hero from "./sections/hero";
+import Mentors from "./sections/mentors";
+import Results from "./sections/results";
+import StartEarly from "./sections/start-early";
+
+const TITLE = "CAT 2027 Batch 1 | IIMpact";
+const DESCRIPTION =
+  "CAT 2027 Batch 1 by CAT 100%ilers. 1 in 4 IIMpactors scored 99+%ile in CAT 2025. Starts 15 Dec 2026. Only 100 seats.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "https://www.iimpact.mba/courses/cat-2027" },
+  // Next replaces (doesn't merge) these objects, so the site defaults are repeated.
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://www.iimpact.mba/courses/cat-2027",
+    siteName: "IIMpact",
+    images: [{ url: "https://www.iimpact.mba/og-image.png", width: 1200, height: 630, alt: TITLE }],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["https://www.iimpact.mba/og-image.png"],
+  },
+};
+
+export default function Cat2027Page() {
+  return (
+    <div className="overflow-x-hidden">
+      <Hero />
+      <Mentors />
+      <Results />
+      <StartEarly />
+    </div>
+  );
+}
