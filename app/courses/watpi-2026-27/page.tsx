@@ -6,6 +6,8 @@ import Method from "./sections/method";
 import Compare from "./sections/compare";
 import Ecosystem from "./sections/ecosystem";
 import Plans from "./sections/plans";
+import ClosingCta from "./sections/closing-cta";
+import Footer, { type Sections } from "@/app/components/footer";
 
 const TITLE = "WAT-PI 2026-27 | IIMpact";
 const DESCRIPTION =
@@ -33,6 +35,16 @@ export const metadata: Metadata = {
   },
 };
 
+// The footer's "On this page" links.
+const SECTIONS: Sections[] = [
+  { label: "Mentors", href: "#mentors" },
+  { label: "Results", href: "#results" },
+  { label: "Method", href: "#method" },
+  { label: "IIMpact vs others", href: "#compare" },
+  { label: "What you get", href: "#ecosystem" },
+  { label: "Plans", href: "#plans" },
+];
+
 export default function Watpi2026Page() {
   return (
     <div className="overflow-x-hidden">
@@ -43,6 +55,8 @@ export default function Watpi2026Page() {
       <Compare />
       <Ecosystem />
       <Plans />
+      <ClosingCta />
+      <Footer section={SECTIONS} />
     </div>
   );
 }
