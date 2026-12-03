@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Hero from "./sections/hero";
 import Mentors from "./sections/mentors";
+import Results from "./sections/results";
+import Method from "./sections/method";
 
 const TITLE = "WAT-PI 2026-27 | IIMpact";
 const DESCRIPTION =
@@ -33,6 +35,8 @@ export default function Watpi2026Page() {
     <div className="overflow-x-hidden">
       <Hero />
       <Mentors />
+      <Results />
+      <Method />
     </div>
   );
 }
