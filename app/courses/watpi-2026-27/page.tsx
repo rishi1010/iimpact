@@ -5,6 +5,7 @@ import Results from "./sections/results";
 import Method from "./sections/method";
 import Compare from "./sections/compare";
 import Ecosystem from "./sections/ecosystem";
+import Plans from "./sections/plans";
 
 const TITLE = "WAT-PI 2026-27 | IIMpact";
 const DESCRIPTION =
@@ -41,6 +42,7 @@ export default function Watpi2026Page() {
       <Method />
       <Compare />
       <Ecosystem />
+      <Plans />
     </div>
   );
 }

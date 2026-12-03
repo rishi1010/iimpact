@@ -67,10 +67,11 @@ function Seat({ delay = 0.7, className }: { delay?: number; className?: string }
   );
 }
 
-function EnrolButton({ className }: { className?: string }) {
+/** The orange Enrol pill. Shared with the plans section, which points it at the contact page. */
+export function EnrolButton({ href = "#plans", className }: { href?: string; className?: string }) {
   return (
     <a
-      href="#plans"
+      href={href}
       className={cn(
         "inline-flex h-12 items-center justify-center rounded-full bg-impact-orange px-7 font-sans text-base font-bold text-white shadow-xs",
         "transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]",
