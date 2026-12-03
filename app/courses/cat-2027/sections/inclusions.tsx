@@ -45,8 +45,8 @@ const GROUPS = [
   },
 ];
 
-// A small poster palette from the site: navy, cream, orange, white, the team-card periwinkle.
-const BLOCKS = [
+// A small poster palette from the site: navy, cream, orange, white, the team-card periwinkle. Shared with the WAT-PI page.
+export const BLOCKS = [
   "bg-impact-blue text-white",
   "bg-[#F3D7A7] text-impact-blue",
   "bg-impact-orange text-white",
@@ -66,25 +66,9 @@ const Inclusions = () => (
         <div key={g.title} className="flex flex-col gap-4">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-impact-blue/50">{g.title}</p>
           <ul className="grid grid-cols-2 overflow-hidden rounded-3xl md:auto-rows-[9.5rem] md:grid-cols-4">
-            {g.items.map((label, i) => {
-              const span = g.spans[i];
-              const big = span.includes("row-span-2");
-              const wide = span.startsWith("col-span-2");
-              return (
-                <li key={label} className={cn("relative min-h-32 overflow-hidden", span, BLOCKS[g.colors[i]])}>
-                  <div className="flex h-full flex-col justify-end p-5 sm:p-6">
-                    <span
-                      className={cn(
-                        "font-manrope font-semibold leading-[1.05] tracking-tight",
-                        big ? "text-3xl sm:text-5xl" : wide ? "text-xl sm:text-2xl" : "text-base sm:text-lg",
-                      )}
-                    >
-                      {label}
-                    </span>
-                  </div>
-                </li>
-              );
-            })}
+            {g.items.map((label, i) => (
+              <BentoTile key={label} label={label} span={g.spans[i]} tone={BLOCKS[g.colors[i]]} />
+            ))}
           </ul>
         </div>
       ))}
@@ -94,3 +78,22 @@ const Inclusions = () => (
 
 export default Inclusions;
 
+/** One colour block. Type size follows the tile's span: big, wide or single. */
+export function BentoTile({ label, span, tone }: { label: string; span: string; tone: string }) {
+  const big = span.includes("row-span-2");
+  const wide = span.startsWith("col-span-2");
+  return (
+    <li className={cn("relative min-h-32 overflow-hidden", span, tone)}>
+      <div className="flex h-full flex-col justify-end p-5 sm:p-6">
+        <span
+          className={cn(
+            "font-manrope font-semibold leading-[1.05] tracking-tight",
+            big ? "text-3xl sm:text-5xl" : wide ? "text-xl sm:text-2xl" : "text-base sm:text-lg",
+          )}
+        >
+          {label}
+        </span>
+      </div>
+    </li>
+  );
+}
