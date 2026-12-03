@@ -19,6 +19,7 @@ interface FooterProps {
 const pages = [
   { label: "Home", href: "/" },
   { label: "CAT 2027", href: "/courses/cat-2027" },
+  { label: "WAT-PI 2026-27", href: "/courses/watpi-2026-27" },
   { label: "Testimonials", href: "/testimonials" },
   { label: "Contact us", href: "/contact" },
   { label: "Student Portal", href: "https://www.learn.iimpact.mba" },

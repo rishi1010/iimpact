@@ -13,9 +13,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-// Listed under "Our Courses". WATPI 2026-27 joins once its page exists.
+// Listed under "Our Courses".
 const courses = [
   { label: "CAT 2027", meta: "Batch 1 · Starts 15 Dec", href: "/courses/cat-2027" },
+  { label: "WATPI 2026-27", meta: "Interview prep · Starts 15 Dec", href: "/courses/watpi-2026-27" },
 ];
 
 const Navbar = ({
