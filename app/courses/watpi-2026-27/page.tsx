@@ -3,6 +3,7 @@ import Hero from "./sections/hero";
 import Mentors from "./sections/mentors";
 import Results from "./sections/results";
 import Method from "./sections/method";
+import Compare from "./sections/compare";
 
 const TITLE = "WAT-PI 2026-27 | IIMpact";
 const DESCRIPTION =
@@ -37,6 +38,7 @@ export default function Watpi2026Page() {
       <Mentors />
       <Results />
       <Method />
+      <Compare />
     </div>
   );
 }

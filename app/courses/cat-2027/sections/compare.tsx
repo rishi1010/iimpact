@@ -5,11 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
 
-// Copy from the CAT 2027 Batch 1 brochure.
+// Defaults: copy from the CAT 2027 Batch 1 brochure. Other course pages pass their own.
 const H2_START = "Same exam,";
 const H2_EM = "very different prep.";
 
-const ROWS = [
+export type CompareRow = { label: string; us: string; them: string };
+
+const ROWS: CompareRow[] = [
   { label: "Learning approach", us: "Structured 3-phase system till D-Day", them: "Ends with concept classes" },
   { label: "Teaching methods", us: "Intuitive concepts and live classes", them: "Rote formulae and webinar classes" },
   { label: "Strategy & mock review", us: "Question selection, skip logic & mock analysis", them: "No plan, no review" },
@@ -18,10 +20,10 @@ const ROWS = [
   { label: "Faculty & mentors", us: "100%ilers from tier-1 B-schools", them: "Variable teacher experience" },
 ];
 
-function Heading() {
+function Heading({ start, em }: { start: string; em: string }) {
   return (
     <h2 className="text-balance text-center font-manrope text-4xl font-semibold tracking-tight text-impact-blue sm:text-5xl lg:text-6xl">
-      {H2_START} <span className="font-playfair font-normal italic text-impact-orange">{H2_EM}</span>
+      {start} <span className="font-playfair font-normal italic text-impact-orange">{em}</span>
     </h2>
   );
 }
@@ -72,11 +74,11 @@ function VsBadge({ className }: { className?: string }) {
 }
 
 /** One side's list: label above, answer below, tick or cross. */
-function SideList({ side, className }: { side: "us" | "them"; className?: string }) {
+function SideList({ side, rows, className }: { side: "us" | "them"; rows: CompareRow[]; className?: string }) {
   const us = side === "us";
   return (
     <ul className={cn("flex flex-col gap-5", className)}>
-      {ROWS.map((r) => (
+      {rows.map((r) => (
         <li key={r.label} className="flex items-start gap-3">
           {us ? <Check className="mt-0.5" /> : <Cross className="mt-0.5 text-impact-blue/30" />}
           <div>
@@ -94,20 +96,20 @@ function SideList({ side, className }: { side: "us" | "them"; className?: string
 }
 
 /** The two trading cards. */
-function UsCard({ className }: { className?: string }) {
+function UsCard({ rows, className }: { rows: CompareRow[]; className?: string }) {
   return (
     <div className={cn("rounded-3xl bg-impact-blue p-7 text-white shadow-xs sm:p-9", className)}>
       <Wordmark invert className="h-8" />
-      <SideList side="us" className="mt-7" />
+      <SideList side="us" rows={rows} className="mt-7" />
     </div>
   );
 }
 
-function ThemCard({ className }: { className?: string }) {
+function ThemCard({ rows, className }: { rows: CompareRow[]; className?: string }) {
   return (
     <div className={cn("rounded-3xl bg-white p-7 shadow-xl shadow-impact-blue/5 ring-1 ring-impact-blue/10 sm:p-9", className)}>
       <p className="flex h-8 items-center font-sans text-sm font-bold uppercase tracking-[0.14em] text-impact-blue/45">Others</p>
-      <SideList side="them" className="mt-7" />
+      <SideList side="them" rows={rows} className="mt-7" />
     </div>
   );
 }
@@ -125,8 +127,21 @@ function useIsDesktop() {
   return desktop;
 }
 
-/** Section 6, IIMpact vs others: the pile fans out from its shared pivot as you scroll, fully open by mid-screen. */
-export default function Compare() {
+/**
+ * Section 6, IIMpact vs others: the pile fans out from its shared pivot as you scroll, fully open by mid-screen.
+ * Defaults are the CAT 2027 copy; other course pages pass their own heading, rows and an optional footnote.
+ */
+export default function Compare({
+  h2Start = H2_START,
+  h2Em = H2_EM,
+  rows = ROWS,
+  note,
+}: {
+  h2Start?: string;
+  h2Em?: string;
+  rows?: CompareRow[];
+  note?: string;
+} = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const desktop = useIsDesktop();
@@ -147,7 +162,7 @@ export default function Compare() {
   return (
     <section id="compare" className="w-full overflow-hidden bg-[#F6F4F0]">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 px-6 py-20 sm:px-10 lg:gap-16 lg:px-12 lg:py-28">
-        <Heading />
+        <Heading start={h2Start} em={h2Em} />
         {/* The scroll target stays mounted across the breakpoint switch, so useScroll keeps tracking it. */}
         <div ref={ref} className="flex w-full justify-center">
           {linked ? (
@@ -157,7 +172,7 @@ export default function Compare() {
                 style={{ x: themX, rotate: themRotate }}
                 className="col-start-1 row-start-1 origin-[50%_140%]"
               >
-                <ThemCard className="h-full" />
+                <ThemCard rows={rows} className="h-full" />
               </motion.div>
               <motion.div
                 style={{ scale: badgeScale, opacity: badgeOpacity }}
@@ -169,23 +184,24 @@ export default function Compare() {
                 style={{ x: usX, rotate: usRotate }}
                 className="relative z-20 col-start-1 row-start-1 origin-[50%_140%]"
               >
-                <UsCard className="h-full" />
+                <UsCard rows={rows} className="h-full" />
               </motion.div>
             </div>
           ) : (
             // Phones and reduced motion: a plain stack.
             <div className="flex w-full flex-col items-center">
               <div className="relative z-20 w-full max-w-md">
-                <UsCard />
+                <UsCard rows={rows} />
               </div>
               {/* Above both cards (z-30), with a small gap so the badge sits on the seam. */}
-            <VsBadge className="relative z-30 -my-3" />
+              <VsBadge className="relative z-30 -my-3" />
               <div className="relative z-10 w-full max-w-md">
-                <ThemCard />
+                <ThemCard rows={rows} />
               </div>
             </div>
           )}
         </div>
+        {note && <p className="font-sans text-xs text-impact-blue/50">{note}</p>}
       </div>
     </section>
   );
