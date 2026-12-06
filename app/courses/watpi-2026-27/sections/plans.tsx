@@ -58,7 +58,7 @@ const Plans = () => {
             <div className="gap-10 sm:columns-2 lg:columns-3">
               {GROUPS.map((g) => (
                 <div key={g.title} className="mb-6 break-inside-avoid">
-                  <h3 className="mb-2 font-manrope text-lg font-semibold tracking-tight text-white">{g.title}</h3>
+                  <h3 className="mb-2 font-manrope text-xl font-semibold tracking-tight text-impact-orange">{g.title}</h3>
                   <ul className="flex flex-col gap-1.5">
                     {g.items.map((it) => (
                       <li key={it} className="flex gap-2.5 font-sans text-[15px] leading-snug text-white/90">
