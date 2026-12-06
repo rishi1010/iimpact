@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "animate": {
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "prototype": {
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "computedHash": "00fb13a91dbb746e2be91ae4dd67c4cc1f9907351f2d404a0cc6c849be1ebd95",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "unslop-ui": {
+      "commit": "78cf65d311da128c7f0a9ea25f62731056834251",
+      "computedHash": "bca7d731d5dda09a73724c8dd65e4826f14686d28a5a981f61a938fc78ae5b97",
+      "skillPath": "skills/unslop-ui/SKILL.md",
+      "source": "felipebasurto/unslop-ui",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

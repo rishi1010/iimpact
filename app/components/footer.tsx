@@ -5,8 +5,7 @@ import { FaLinkedinIn } from "react-icons/fa";
 import { FiInstagram, FiYoutube } from "react-icons/fi";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView, stagger, Variants } from "motion/react";
-import { useRef } from "react";
+import { motion, stagger, useReducedMotion, type Variants } from "motion/react";
 
 export interface Sections {
   label: string;
@@ -18,136 +17,109 @@ interface FooterProps {
 }
 
 const pages = [
-  { label: "Home Page", href: "/" },
-  { label: "3 Phase System", href: "/three-phase" },
+  { label: "Home", href: "/" },
+  { label: "CAT 2027", href: "/courses/cat-2027" },
+  { label: "WAT-PI 2026-27", href: "/courses/watpi-2026-27" },
   { label: "Testimonials", href: "/testimonials" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Contact us", href: "/contact" },
   { label: "Student Portal", href: "https://www.learn.iimpact.mba" },
 ];
 
 const linkClass =
-  "text-impact-blue font-sans text-sm hover:underline decoration-impact-orange underline-offset-4 transition-all duration-150";
+  "text-impact-blue font-sans text-sm hover:underline decoration-impact-orange underline-offset-4";
 
-// ─── Shared child item variant ────────────────────────────────────────────────
-// No delay here — the parent's staggerChildren handles timing automatically
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+const headingClass =
+  "text-neutral-400 font-sans text-xs uppercase tracking-widest font-semibold";
 
-// Social icon variant — adds a subtle scale pop
-const iconVariants: Variants = {
-  hidden: { opacity: 0, y: 12, scale: 0.75 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+const socials = [
+  { icon: <Mail size={24} />, href: "mailto:iimpact.mba@gmail.com", label: "Email Us" },
+  { icon: <FaLinkedinIn size={24} />, href: "https://www.linkedin.com/company/mba-iimpact/", label: "LinkedIn" },
+  { icon: <FiInstagram size={24} />, href: "https://www.instagram.com/iimpact.mba/", label: "Instagram" },
+  { icon: <FiYoutube size={24} />, href: "https://www.youtube.com/@iimpactmba", label: "Youtube" },
+];
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+/**
+ * One-shot entrance when the footer scrolls into view: the columns stagger in left to right
+ * (their items 40ms apart), the divider sweeps from the left, then the watermark rises.
+ * About 1.3s end to end. Reduced motion: the same timing as fades only.
+ */
+function useFooterMotion() {
+  const reduce = useReducedMotion();
+  const item: Variants = {
+    hidden: { opacity: 0, y: reduce ? 0 : 12 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+  };
+  const column = (i: number): Variants => ({
+    hidden: {},
+    visible: { transition: { delayChildren: stagger(0.04, { startDelay: i * 0.08 }) } },
+  });
+  const row: Variants = {
+    hidden: {},
+    visible: { transition: { delayChildren: stagger(0.04) } },
+  };
+  const divider: Variants = {
+    hidden: { opacity: 0, scaleX: reduce ? 1 : 0 },
+    visible: { opacity: 1, scaleX: 1, transition: { duration: 0.5, ease: EASE_OUT, delay: 0.35 } },
+  };
+  const bottom: Variants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.45, ease: EASE_OUT, delay: 0.5 } },
+  };
+  const watermark: Variants = {
+    hidden: { opacity: 0, y: reduce ? 0 : 32 },
+    visible: { opacity: 0.9, y: 0, transition: { duration: 0.7, ease: EASE_OUT, delay: 0.6 } },
+  };
+  return { item, column, row, divider, bottom, watermark };
+}
 
 const Footer: React.FC<FooterProps> = ({ section }) => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
-  const animate = inView ? "visible" : "hidden";
+  const v = useFooterMotion();
 
   return (
-    <footer
-      ref={ref}
+    <motion.footer
       className="relative bg-[#f6f4f0] pt-20 pb-0 px-12 overflow-hidden"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-80px" }}
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-12 pb-16">
-        {/* ── 1. Logo + tagline ─────────────────────────────────────────────── */}
-        <motion.div
-          className="flex flex-col gap-4 max-w-xs"
-          initial="hidden"
-          animate={animate}
-          variants={{
-            hidden: { opacity: 0, y: 28 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: {
-                duration: 0.55,
-                ease: [0.22, 1, 0.36, 1],
-                delay: 0,
-              },
-            },
-          }}
-        >
-          <Image
-            src="/main-logo.png"
-            alt="IIMPact Logo"
-            width={160}
-            height={48}
-            className="object-contain object-left"
-          />
-          <p className="text-neutral-500 font-sans text-sm leading-relaxed">
-            India's MBA dream, redefined. Learn from 100%ilers and crack CAT
-            with a proven 3-phase system.
-          </p>
+        {/* Logo + tagline */}
+        <motion.div className="flex flex-col gap-4 max-w-xs" variants={v.column(0)}>
+          <motion.div variants={v.item}>
+            <Image
+              src="/main-logo.png"
+              alt="IIMPact Logo"
+              width={160}
+              height={48}
+              className="object-contain object-left"
+            />
+          </motion.div>
+          <motion.p className="text-neutral-500 font-sans text-sm leading-relaxed" variants={v.item}>
+            Learn from 100%ilers and crack CAT with a proven 3-phase system.
+          </motion.p>
         </motion.div>
 
-        {/* ── 2. "On this page" — heading + each link staggers in one by one ── */}
-        <motion.div
-          className="flex flex-col gap-3"
-          initial="hidden"
-          animate={animate}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: {
-                // stagger() from motion/react: each child 0.09s apart, starting after 0.3s
-                delayChildren: stagger(0.09, { startDelay: 0.3 }),
-              },
-            },
-          }}
-        >
-          <motion.p
-            className="text-neutral-400 font-sans text-xs uppercase tracking-widest font-semibold"
-            variants={itemVariants}
-          >
+        {/* On this page */}
+        <motion.div className="flex flex-col gap-3" variants={v.column(1)}>
+          <motion.p className={headingClass} variants={v.item}>
             On this page
           </motion.p>
           {section.map((s) => (
-            <motion.a
-              key={s.href}
-              href={s.href}
-              className={linkClass}
-              variants={itemVariants}
-            >
+            <motion.a key={s.href} href={s.href} className={linkClass} variants={v.item}>
               {s.label}
             </motion.a>
           ))}
         </motion.div>
 
-        {/* ── 3. "Pages" — same pattern, offset startDelay ─────────────────── */}
-        <motion.div
-          className="flex flex-col gap-3"
-          initial="hidden"
-          animate={animate}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: {
-                delayChildren: stagger(0.09, { startDelay: 0.55 }),
-              },
-            },
-          }}
-        >
-          <motion.p
-            className="text-neutral-400 font-sans text-xs uppercase tracking-widest font-semibold"
-            variants={itemVariants}
-          >
+        {/* Pages */}
+        <motion.div className="flex flex-col gap-3" variants={v.column(2)}>
+          <motion.p className={headingClass} variants={v.item}>
             Pages
           </motion.p>
           {pages.map((p) => (
-            <motion.div key={p.href} variants={itemVariants}>
+            <motion.div key={p.href} variants={v.item}>
               <Link href={p.href} className={linkClass}>
                 {p.label}
               </Link>
@@ -155,140 +127,52 @@ const Footer: React.FC<FooterProps> = ({ section }) => {
           ))}
         </motion.div>
 
-        {/* ── 4. Contact block ──────────────────────────────────────────────── */}
-        <div className="flex flex-col gap-3 max-w-xs">
-          {/* 4a. Label + body text + button stagger in */}
-          <motion.div
-            className="flex flex-col gap-3"
-            initial="hidden"
-            animate={animate}
-            variants={{
-              hidden: {},
-              visible: {
-                transition: {
-                  delayChildren: stagger(0.12, { startDelay: 0.85 }),
-                },
-              },
-            }}
+        {/* Contact */}
+        <motion.div className="flex flex-col gap-3 max-w-xs" variants={v.column(3)}>
+          <motion.p className={headingClass} variants={v.item}>
+            Get in touch
+          </motion.p>
+          <motion.a
+            href="#contact-cta"
+            className="mt-1 inline-block bg-impact-orange text-white text-sm font-bold font-sans px-5 py-2.5 rounded-full w-fit hover:bg-orange-500 transition-colors duration-200"
+            variants={v.item}
           >
-            <motion.p
-              className="text-neutral-400 font-sans text-xs uppercase tracking-widest font-semibold"
-              variants={itemVariants}
-            >
-              Get in touch
-            </motion.p>
-            <motion.p
-              className="text-neutral-500 font-sans text-sm leading-relaxed"
-              variants={itemVariants}
-            >
-              Have questions? We're always here to help you find the right
-              course for your CAT journey.
-            </motion.p>
-            <motion.a
-              href="#contact-cta"
-              className="mt-1 inline-block bg-impact-orange text-white text-sm font-bold font-sans px-5 py-2.5 rounded-full w-fit hover:bg-orange-500 transition-colors duration-200"
-              variants={itemVariants}
-            >
-              Talk to us →
-            </motion.a>
-          </motion.div>
-
-          {/* 4b. Social icons — each pops in with stagger after button */}
+            Talk to us
+          </motion.a>
           <motion.div
-            className="flex w-full items-center justify-start mt-4 text-impact-orange/70 cursor-pointer gap-5"
-            initial="hidden"
-            animate={animate}
-            variants={{
-              hidden: {},
-              visible: {
-                transition: {
-                  delayChildren: stagger(0.1, { startDelay: 1.25 }),
-                },
-              },
-            }}
+            className="flex w-full items-center justify-start mt-4 text-impact-orange/70 gap-5"
+            variants={v.row}
           >
-            {[
-              {
-                icon: <Mail size={24} />,
-                href: "mailto:iimpact.mba@gmail.com",
-                label: "Email Us",
-              },
-              {
-                icon: <FaLinkedinIn size={24} />,
-                href: "https://www.linkedin.com/company/mba-iimpact/",
-                label: "LinkedIn",
-              },
-              {
-                icon: <FiInstagram size={24} />,
-                href: "https://www.instagram.com/iimpact.mba/",
-                label: "Instagram",
-              },
-              {
-                icon: <FiYoutube size={24} />,
-                href: "https://www.youtube.com/@iimpactmba",
-                label: "Youtube",
-              },
-            ].map((item, i) => (
-              <motion.div key={i} variants={iconVariants}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                >
-                  {item.icon}
-                </a>
-              </motion.div>
+            {socials.map((item) => (
+              <motion.a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                variants={v.item}
+              >
+                {item.icon}
+              </motion.a>
             ))}
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* ── 5. Divider — sweeps in from left ─────────────────────────────────── */}
       <motion.div
-        className="max-w-6xl mx-auto border-t border-neutral-300"
-        initial="hidden"
-        animate={animate}
-        style={{ originX: 0 }}
-        variants={{
-          hidden: { scaleX: 0, opacity: 0 },
-          visible: {
-            scaleX: 1,
-            opacity: 1,
-            transition: {
-              duration: 0.65,
-              ease: [0.22, 1, 0.36, 1],
-              delay: 1.55,
-            },
-          },
-        }}
+        className="max-w-6xl mx-auto border-t border-neutral-300 origin-left"
+        variants={v.divider}
       />
 
-      {/* ── 6. Bottom bar — copyright and credit stagger in ───────────────────── */}
       <motion.div
         className="max-w-6xl mx-auto py-4 flex flex-col sm:flex-row items-center justify-between"
-        initial="hidden"
-        animate={animate}
-        variants={{
-          hidden: {},
-          visible: {
-            transition: {
-              delayChildren: stagger(0.15, { startDelay: 1.7 }),
-            },
-          },
-        }}
+        variants={v.bottom}
       >
-        <motion.p
-          className="text-neutral-400 font-sans text-xs"
-          variants={itemVariants}
-        >
+        <p className="text-neutral-400 font-sans text-xs">
           © {new Date().getFullYear()} IIMPact. All rights reserved.
-        </motion.p>
-        <motion.p
-          className="text-neutral-400 font-sans text-xs"
-          variants={itemVariants}
-        >
-          Built By Toppers, Designed By{" "}
+        </p>
+        <p className="text-neutral-400 font-sans text-xs">
+          Built by toppers, designed by{" "}
           <a
             className="underline underline-offset-2"
             href="mailto:apurvwork13@gmail.com"
@@ -296,22 +180,13 @@ const Footer: React.FC<FooterProps> = ({ section }) => {
             Apurv
           </a>
           .
-        </motion.p>
+        </p>
       </motion.div>
 
-      {/* ── 7. Watermark logo — rises up last ────────────────────────────────── */}
+      {/* Watermark logo */}
       <motion.div
         className="flex justify-center -mb-20 pointer-events-none select-none"
-        initial="hidden"
-        animate={animate}
-        variants={{
-          hidden: { opacity: 0, y: 48 },
-          visible: {
-            opacity: 0.9,
-            y: 0,
-            transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.9 },
-          },
-        }}
+        variants={v.watermark}
       >
         <Image
           src="/iimpact_logo.png"
@@ -321,7 +196,7 @@ const Footer: React.FC<FooterProps> = ({ section }) => {
           className="size-72 object-contain"
         />
       </motion.div>
-    </footer>
+    </motion.footer>
   );
 };
 

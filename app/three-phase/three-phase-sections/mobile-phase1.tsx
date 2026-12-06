@@ -42,7 +42,6 @@ const MPhase1 = () => {
 
   return (
     <section
-      id="phase1"
       className="relative w-full min-h-dvh bg-linear-to-t from-[#ADDCEE] to-[#f6f4f0] flex flex-col justify-between px-6 pt-20 pb-12 overflow-hidden"
     >
       {/* ── Title ─────────────────────────────────────────────────── */}
