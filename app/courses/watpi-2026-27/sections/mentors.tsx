@@ -28,7 +28,7 @@ const Mentors = () => (
   <CatMentors
     h2="We've been where"
     h2Em="you are."
-    proof="1,000+ interview candidates mentored to Tier-I B-schools"
+    proof="10,000+ interview candidates mentored to Tier-I B-schools"
     tags={TAGS}
   >
     <div className="flex flex-col items-center gap-6">

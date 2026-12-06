@@ -178,9 +178,10 @@ function Board() {
           </li>
         ))}
       </ul>
-      <p className="mt-4 flex items-baseline gap-2 border-t border-white/10 pt-4 font-sans text-sm text-white/70">
-        <span className="font-manrope text-3xl font-semibold text-impact-orange">96%</span>
-        {PROOF}
+      {/* The proof gets the board's foot: an orange band that bleeds to the card edges, with the figure at headline size. */}
+      <p className="-mx-5 -mb-5 mt-4 flex items-center gap-4 rounded-b-3xl bg-impact-orange px-5 py-5 font-sans text-base font-semibold leading-snug text-white sm:-mx-7 sm:-mb-7 sm:gap-5 sm:px-7 sm:py-6 sm:text-lg">
+        <span className="font-manrope text-6xl font-bold leading-none tracking-tight sm:text-7xl">96%</span>
+        <span className="max-w-[12rem]">{PROOF}</span>
       </p>
     </motion.div>
   );

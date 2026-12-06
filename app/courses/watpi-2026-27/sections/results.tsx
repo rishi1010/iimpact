@@ -3,15 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { GraduationCap, Landmark, MailCheck } from "lucide-react";
+import { FaLinkedinIn } from "react-icons/fa";
+import { Testimonials_data } from "@/app/data";
 import { cn } from "@/lib/utils";
 
 // Copy from the WAT-PI 2026-27 mockup.
 const BLACKI_NOTE = "BLACKI: IIM Bangalore, Lucknow, Ahmedabad, Calcutta, Kozhikode and Indore";
 
 const STATS = [
-  { value: "96%", label: "BLACKI conversion" },
-  { value: "84%", label: "Tier-I conversion" },
-  { value: "2+", label: "Tier-I converts per IIMpactor" },
+  { value: "96%", label: "BLACKI conversion", Icon: Landmark },
+  { value: "84%", label: "Tier-I conversion", Icon: GraduationCap },
+  { value: "2+", label: "Tier-I converts per IIMpactor", Icon: MailCheck },
 ];
 
 // Ranked by converts. No photo on file yet for Shlok, so he shows initials.
@@ -59,6 +62,9 @@ const STORIES = [
 ];
 type Story = (typeof STORIES)[number];
 
+// LinkedIn profiles come from the testimonials data, so there is one source for them. Shlok has none on file yet.
+const linkedin = (name: string) => Testimonials_data.find((t) => t.name === name)?.linkedinUrl;
+
 const PRESS =
   "transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]";
 
@@ -79,10 +85,19 @@ export default function Results() {
               <div
                 key={x.label}
                 className={cn(
-                  "flex items-baseline gap-3 rounded-2xl p-5 sm:flex-col sm:gap-1 sm:p-6",
+                  "relative isolate flex items-baseline gap-3 overflow-hidden rounded-2xl p-5 sm:flex-col sm:gap-1 sm:p-6",
                   j === 0 ? "bg-impact-blue text-white" : "bg-white ring-1 ring-impact-blue/10",
                 )}
               >
+                {/* Watermark: a large, faint icon cropped by the bottom-right corner. */}
+                <x.Icon
+                  aria-hidden
+                  strokeWidth={1.25}
+                  className={cn(
+                    "pointer-events-none absolute -bottom-8 -right-6 -z-10 size-36 sm:size-40",
+                    j === 0 ? "text-white/[0.08]" : "text-impact-blue/[0.06]",
+                  )}
+                />
                 <dd className={cn("font-manrope text-5xl font-semibold tracking-tight", j === 0 ? "text-impact-orange" : "text-impact-blue")}>
                   {x.value}
                 </dd>
@@ -152,6 +167,7 @@ export default function Results() {
                   </ul>
                   <figcaption className="font-sans text-sm text-white/70">
                     {s.name}. Joined <span className="font-bold">{s.joined}</span>, then <span className="font-bold">{s.firm}</span>
+                    <LinkedIn name={s.name} url={linkedin(s.name)} focusable={j === active} />
                   </figcaption>
                 </figure>
               ))}
@@ -185,5 +201,22 @@ function Avatar({ s, size }: { s: Story; size: number }) {
         </span>
       )}
     </span>
+  );
+}
+
+/** LinkedIn tile at the end of the caption, in a new tab, when we have a profile. Hidden panels keep it out of the tab order. */
+function LinkedIn({ name, url, focusable }: { name: string; url?: string; focusable: boolean }) {
+  if (!url) return null;
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={focusable ? 0 : -1}
+      aria-label={`${name} on LinkedIn`}
+      className="ml-2 inline-flex size-6 translate-y-[-1px] items-center justify-center rounded-md bg-white align-middle text-impact-orange ring-1 ring-black/5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
+    >
+      <FaLinkedinIn size={14} />
+    </a>
   );
 }
