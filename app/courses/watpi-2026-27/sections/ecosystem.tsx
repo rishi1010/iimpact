@@ -16,7 +16,8 @@ const ITEMS = [
 ];
 // Three-column bento: one big tile, then singles. Every row fills at 3 columns and at 2 on phones.
 const SPANS = ["col-span-2 row-span-2", ...Array(8).fill("col-span-1")];
-const COLORS = [0, 1, 3, 2, 4, 3, 1, 0, 2];
+// No two touching tiles share a colour, on desktop or in the phone layout.
+const COLORS = [0, 1, 4, 2, 3, 1, 4, 0, 2];
 
 const SUPPORT = ["24×7 support", "Community space", "Regular AMA sessions", "Tier-I MBA alum mentors", "Strategy guidance"];
 
@@ -28,7 +29,7 @@ const Ecosystem = () => (
         Everything you need to <span className="font-playfair font-normal italic text-impact-orange">convert</span>
       </h2>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
-        <ul className="grid grid-cols-2 overflow-hidden rounded-3xl md:auto-rows-[9.5rem] md:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-2 md:auto-rows-[9.5rem] md:grid-cols-3">
           {ITEMS.map((label, i) => (
             <BentoTile key={label} label={label} span={SPANS[i]} tone={BLOCKS[COLORS[i]]} />
           ))}

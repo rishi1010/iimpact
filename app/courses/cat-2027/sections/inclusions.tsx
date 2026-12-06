@@ -29,7 +29,8 @@ const GROUPS = [
       "col-span-1",
       "col-span-1",
     ],
-    colors: [0, 1, 4, 3, 2, 2, 3, 0, 1],
+    // No two touching tiles share a colour, on desktop or in the phone layout.
+    colors: [0, 1, 4, 2, 3, 4, 1, 0, 2],
   },
   {
     title: "To keep you going",
@@ -65,7 +66,7 @@ const Inclusions = () => (
       {GROUPS.map((g) => (
         <div key={g.title} className="flex flex-col gap-4">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-impact-blue/50">{g.title}</p>
-          <ul className="grid grid-cols-2 overflow-hidden rounded-3xl md:auto-rows-[9.5rem] md:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-2 md:auto-rows-[9.5rem] md:grid-cols-4">
             {g.items.map((label, i) => (
               <BentoTile key={label} label={label} span={g.spans[i]} tone={BLOCKS[g.colors[i]]} />
             ))}
@@ -78,12 +79,12 @@ const Inclusions = () => (
 
 export default Inclusions;
 
-/** One colour block. Type size follows the tile's span: big, wide or single. */
+/** One colour block, set apart from its neighbours by the grid gap. Type size follows the tile's span: big, wide or single. */
 export function BentoTile({ label, span, tone }: { label: string; span: string; tone: string }) {
   const big = span.includes("row-span-2");
   const wide = span.startsWith("col-span-2");
   return (
-    <li className={cn("relative min-h-32 overflow-hidden", span, tone)}>
+    <li className={cn("relative min-h-32 overflow-hidden rounded-2xl", span, tone)}>
       <div className="flex h-full flex-col justify-end p-5 sm:p-6">
         <span
           className={cn(

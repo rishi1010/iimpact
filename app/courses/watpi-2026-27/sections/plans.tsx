@@ -46,21 +46,25 @@ const Plans = () => {
   const reduce = useReducedMotion();
   return (
     <section id="plans" className="w-full bg-[#F6F4F0]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 px-6 py-20 sm:px-10 lg:gap-14 lg:px-12 lg:py-28">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-12 px-6 py-20 sm:px-10 lg:gap-14 lg:px-12 lg:py-28">
         <h2 className="text-balance text-center font-manrope text-4xl font-semibold tracking-tight text-impact-blue sm:text-5xl lg:text-6xl">
           What&apos;s in <span className="font-playfair font-normal italic text-impact-orange">{PROGRAM}</span>
         </h2>
 
         <motion.div className="flex w-full flex-col lg:flex-row" initial="joined" whileInView="torn" viewport={{ once: true, amount: 0.5 }}>
-          {/* Body */}
-          <div className="flex-1 rounded-t-3xl bg-impact-blue p-7 text-white shadow-xl shadow-impact-blue/10 sm:p-10 lg:rounded-l-3xl lg:rounded-tr-none">
-            <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
+          {/* Body: no shadow, so the notches stay clean; only the stub that tears away casts one. */}
+          <div className="flex-1 rounded-t-3xl bg-impact-blue p-7 text-white sm:p-9 lg:rounded-l-3xl lg:rounded-tr-none">
+            {/* The groups flow down newspaper columns, so the ticket stays long and short. */}
+            <div className="gap-10 sm:columns-2 lg:columns-3">
               {GROUPS.map((g) => (
-                <div key={g.title}>
-                  <p className="mb-3 font-sans text-xs font-bold uppercase tracking-[0.16em] text-impact-orange">{g.title}</p>
-                  <ul className="flex flex-col gap-2 font-sans text-sm text-white/85">
+                <div key={g.title} className="mb-6 break-inside-avoid">
+                  <h3 className="mb-2 font-manrope text-lg font-semibold tracking-tight text-white">{g.title}</h3>
+                  <ul className="flex flex-col gap-1.5">
                     {g.items.map((it) => (
-                      <li key={it}>{it}</li>
+                      <li key={it} className="flex gap-2.5 font-sans text-[15px] leading-snug text-white/90">
+                        <span aria-hidden className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-impact-orange" />
+                        {it}
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -79,7 +83,7 @@ const Plans = () => {
           <motion.div
             variants={{ joined: { x: 0, y: 0, rotate: 0 }, torn: reduce ? { x: 0, y: 0, rotate: 0 } : { x: 14, y: 10, rotate: 3 } }}
             transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 }}
-            className="flex origin-top-left flex-col justify-between gap-8 rounded-b-3xl bg-[#F3D7A7] p-7 text-impact-blue shadow-xl shadow-impact-blue/15 sm:p-10 lg:w-80 lg:rounded-r-3xl lg:rounded-bl-none"
+            className="flex origin-top-left flex-col justify-between gap-8 rounded-b-3xl bg-[#F3D7A7] p-7 text-impact-blue shadow-xl shadow-impact-blue/15 sm:p-9 lg:w-72 lg:rounded-r-3xl lg:rounded-bl-none"
           >
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
               <div className="col-span-2">
