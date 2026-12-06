@@ -51,7 +51,7 @@ export const BLOCKS = [
   "bg-impact-blue text-white",
   "bg-[#F3D7A7] text-impact-blue",
   "bg-impact-orange text-white",
-  "bg-white text-impact-blue",
+  "bg-white text-impact-blue ring-1 ring-impact-blue/20 shadow-lg shadow-impact-blue/10",
   "bg-[#4959BE] text-white",
 ];
 

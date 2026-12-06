@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Plus } from "lucide-react";
 import CatMentors from "@/app/courses/cat-2027/sections/mentors";
 
 // Copy from the WAT-PI 2026-27 mockup.
@@ -35,7 +36,7 @@ const Mentors = () => (
       <h3 className="text-center font-manrope text-2xl font-semibold tracking-tight text-impact-blue sm:text-3xl">
         Last year&apos;s converts, this year&apos;s mentors
       </h3>
-      {/* All nine on one row from lg; below that a row you swipe, edge to edge. */}
+      {/* All of them on one row from lg; below that a row you swipe, edge to edge. */}
       <ul className="-mx-6 flex w-[calc(100%+3rem)] snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:-mx-10 sm:w-[calc(100%+5rem)] sm:px-10 lg:mx-0 lg:w-full lg:justify-between lg:overflow-visible lg:px-0">
         {CONVERTS.map((c) => {
           const [first, ...rest] = c.name.split(" ");
@@ -51,6 +52,17 @@ const Mentors = () => (
             </li>
           );
         })}
+        {/* The rest, as on the CAT results row. */}
+        <li className="flex w-24 shrink-0 snap-start flex-col items-center text-center">
+          <span className="relative mb-3 flex size-[72px] shrink-0 items-center justify-center rounded-full bg-impact-blue text-white shadow-md ring-2 ring-white">
+            <Plus aria-hidden className="size-7" strokeWidth={2.25} />
+          </span>
+          <span className="font-sans text-sm font-bold leading-tight text-impact-blue">
+            and many
+            <br />
+            more
+          </span>
+        </li>
       </ul>
     </div>
   </CatMentors>

@@ -4,9 +4,9 @@ import { BLOCKS, BentoTile } from "@/app/courses/cat-2027/sections/inclusions";
 
 // Copy from the WAT-PI 2026-27 mockup.
 const ITEMS = [
-  "Current affairs & business GK capsules",
-  "Reviews of real IIM interviews, across profiles",
   "Personal narrative building sessions",
+  "Reviews of real IIM interviews, across profiles",
+  "Current affairs & business GK capsules",
   "SOP & application form review",
   "Expert + AI mock interview system",
   "WAT writing workshops + feedback",
