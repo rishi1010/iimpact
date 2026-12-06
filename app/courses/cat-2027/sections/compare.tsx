@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
+import { TalkButton } from "@/app/courses/components/talk-button";
 
 // Defaults: copy from the CAT 2027 Batch 1 brochure. Other course pages pass their own.
 const H2_START = "Same exam,";
@@ -129,18 +130,20 @@ function useIsDesktop() {
 
 /**
  * Section 6, IIMpact vs others: the pile fans out from its shared pivot as you scroll, fully open by mid-screen.
- * Defaults are the CAT 2027 copy; other course pages pass their own heading, rows and an optional footnote.
+ * Defaults are the CAT 2027 copy; other course pages pass their own heading, rows, button label and an optional footnote.
  */
 export default function Compare({
   h2Start = H2_START,
   h2Em = H2_EM,
   rows = ROWS,
   note,
+  talk = "Talk to a 100%iler",
 }: {
   h2Start?: string;
   h2Em?: string;
   rows?: CompareRow[];
   note?: string;
+  talk?: string;
 } = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -202,7 +205,10 @@ export default function Compare({
             </div>
           )}
         </div>
-        {note && <p className="font-sans text-xs text-impact-blue/50">{note}</p>}
+        <div className="flex flex-col items-center gap-4">
+          <TalkButton label={talk} />
+          {note && <p className="font-sans text-xs text-impact-blue/50">{note}</p>}
+        </div>
       </div>
     </section>
   );

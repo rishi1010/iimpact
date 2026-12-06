@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Testimonials_data } from "@/app/data";
 import { cn } from "@/lib/utils";
+import { TalkButton } from "@/app/courses/components/talk-button";
 
 // Copy from the CAT 2027 Batch 1 brochure.
 
@@ -86,15 +87,18 @@ const Results = () => {
               <span className="whitespace-nowrap font-sans text-xs font-bold leading-tight text-impact-blue">and many more</span>
             </li>
           </ul>
-          <Link
-            href="/testimonials"
-            className={cn(
-              "inline-flex items-center gap-1 font-sans text-sm font-bold text-impact-blue underline decoration-impact-orange underline-offset-4",
-              PRESS,
-            )}
-          >
-            See all results
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+            <TalkButton label="Talk to a 100%iler" />
+            <Link
+              href="/testimonials"
+              className={cn(
+                "inline-flex items-center gap-1 font-sans text-sm font-bold text-impact-blue underline decoration-impact-orange underline-offset-4",
+                PRESS,
+              )}
+            >
+              See all results
+            </Link>
+          </div>
         </div>
       </div>
     </section>

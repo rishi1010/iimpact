@@ -7,6 +7,7 @@ import { GraduationCap, Landmark, MailCheck } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import { Testimonials_data } from "@/app/data";
 import { cn } from "@/lib/utils";
+import { TalkButton } from "@/app/courses/components/talk-button";
 
 // Copy from the WAT-PI 2026-27 mockup.
 const BLACKI_NOTE = "BLACKI: IIM Bangalore, Lucknow, Ahmedabad, Calcutta, Kozhikode and Indore";
@@ -173,12 +174,15 @@ export default function Results() {
               ))}
             </div>
           </div>
-          <Link
-            href="/testimonials"
-            className={cn("inline-flex w-fit font-sans text-sm font-bold text-impact-blue underline decoration-impact-orange underline-offset-4", PRESS)}
-          >
-            See all results
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <TalkButton label="Talk to a mentor" />
+            <Link
+              href="/testimonials"
+              className={cn("inline-flex w-fit font-sans text-sm font-bold text-impact-blue underline decoration-impact-orange underline-offset-4", PRESS)}
+            >
+              See all results
+            </Link>
+          </div>
         </div>
       </div>
     </section>

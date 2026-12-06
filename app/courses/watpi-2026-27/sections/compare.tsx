@@ -12,6 +12,6 @@ const ROWS: CompareRow[] = [
 ];
 
 /** Section 5: the CAT page's fanned comparison cards with WAT-PI rows. */
-const Compare = () => <CatCompare h2Start="What sets IIMpact" h2Em="apart" rows={ROWS} note="*Basis calls & requirement" />;
+const Compare = () => <CatCompare h2Start="What sets IIMpact" h2Em="apart" rows={ROWS} note="*Basis calls & requirement" talk="Talk to a mentor" />;
 
 export default Compare;

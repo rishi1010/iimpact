@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { TalkButton } from "@/app/courses/components/talk-button";
 
 // Copy from the WAT-PI 2026-27 mockup.
 const PHASES = [
@@ -92,7 +93,10 @@ export default function Method() {
           </ol>
         </div>
 
-        <p className="font-sans text-xs text-impact-blue/50">*Basis calls & requirement</p>
+        <div className="flex flex-col items-center gap-4">
+          <TalkButton label="Talk to a mentor" />
+          <p className="font-sans text-xs text-impact-blue/50">*Basis calls & requirement</p>
+        </div>
       </div>
     </section>
   );

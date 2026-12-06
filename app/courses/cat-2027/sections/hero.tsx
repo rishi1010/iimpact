@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Navbar from "@/app/components/navbar";
 import { cn } from "@/lib/utils";
 import { FlapText } from "../components/flap-text";
+import { TalkButton } from "@/app/courses/components/talk-button";
 
 // Copy from the CAT 2027 Batch 1 brochure.
 const STRAP = "CAT 2027 Batch 1, from the only CAT prep program built by 100%ilers.";
@@ -58,12 +59,7 @@ const Hero = () => (
           >
             See plans
           </a>
-          {/* The white pill from the home hero. */}
-          <a href="/contact" className={cn("inline-flex rounded-full bg-linear-to-br from-white to-[#cdcdcd] p-0.75 shadow-xl", PRESS)}>
-            <span className="flex h-[42px] items-center rounded-full bg-linear-to-b from-white to-[#e3e3e3] px-6 font-sans text-base font-bold text-neutral-800">
-              Talk to a 100%iler
-            </span>
-          </a>
+          <TalkButton label="Talk to a 100%iler" />
         </Enter>
         <Enter i={3}>
           <dl className="flex gap-8 border-t border-impact-blue/10 pt-6">

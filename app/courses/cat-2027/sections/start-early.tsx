@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { TalkButton } from "@/app/courses/components/talk-button";
 
 // Copy from the CAT 2027 Batch 1 brochure.
 const H2_START = "CAT rewards those who";
@@ -143,6 +144,8 @@ export default function StartEarly() {
             </div>
           </figure>
         </div>
+
+        <TalkButton label="Talk to a 100%iler" />
       </div>
     </section>
   );

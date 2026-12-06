@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { TalkButton } from "@/app/courses/components/talk-button";
 
 // Defaults: copy from the CAT 2027 Batch 1 brochure. Other course pages pass their own.
 export type Fact = { label: string; value: string };
@@ -55,12 +56,7 @@ const ClosingCta = ({
           Enrol now
         </span>
       </Link>
-      {/* The white pill from the home hero. */}
-      <Link href="/contact" className={cn("inline-flex rounded-full bg-linear-to-br from-white to-[#cdcdcd] p-0.75 shadow-xl", PRESS)}>
-        <span className="flex h-[42px] items-center rounded-full bg-linear-to-b from-white to-[#e3e3e3] px-6 font-sans text-base font-bold text-neutral-800 sm:h-[50px]">
-          {talk}
-        </span>
-      </Link>
+      <TalkButton label={talk} size="lg" />
     </div>
   </section>
 );

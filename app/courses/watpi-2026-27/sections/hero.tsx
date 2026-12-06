@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import Navbar from "@/app/components/navbar";
+import { TalkButton } from "@/app/courses/components/talk-button";
 import { cn } from "@/lib/utils";
 
 // Copy from the WAT-PI 2026-27 mockup.
@@ -22,8 +23,6 @@ const BLACKI = [
 ];
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-const PRESS =
-  "transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]";
 
 /** Hero entrance on mount, staggered by i. Reduced motion: fade only. */
 function Enter({
@@ -84,17 +83,6 @@ export function EnrolButton({ href = "#plans", className }: { href?: string; cla
   );
 }
 
-/** The home hero's white pill. */
-function MentorButton({ className }: { className?: string }) {
-  return (
-    <a href="/contact" className={cn("inline-flex rounded-full bg-linear-to-br from-white to-[#cdcdcd] p-0.75 shadow-xl", PRESS, className)}>
-      <span className="flex h-[42px] items-center rounded-full bg-linear-to-b from-white to-[#e3e3e3] px-6 font-sans text-base font-bold text-neutral-800">
-        Talk to a mentor
-      </span>
-    </a>
-  );
-}
-
 /** Headline, one line of who built it, two buttons. Shared by every variant in this round. */
 function Copy({ align = "left", seatDelay = 0.7 }: { align?: "left" | "center"; seatDelay?: number }) {
   const left = align === "left";
@@ -112,7 +100,7 @@ function Copy({ align = "left", seatDelay = 0.7 }: { align?: "left" | "center"; 
       </Enter>
       <Enter i={2} className={cn("flex flex-wrap justify-center gap-3", left && "lg:justify-start")}>
         <EnrolButton />
-        <MentorButton />
+        <TalkButton label="Talk to a mentor" />
       </Enter>
     </div>
   );
